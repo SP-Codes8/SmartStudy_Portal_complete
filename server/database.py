@@ -1,10 +1,21 @@
+
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.engine import URL
+from sqlalchemy.orm import sessionmaker, declarative_base
 
-# Use utf8 here because the current MySQL server doesn't support utf8mb4.
-DATABASE_URL = "mysql+pymysql://root:root123@127.0.0.1:3306/smartstudy?charset=utf8"
+load_dotenv()
 
+DATABASE_URL = URL.create(
+    drivername="mysql+pymysql",
+    username=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    host=os.getenv("DB_HOST"),
+    port=int(os.getenv("DB_PORT", "3306")),
+    database=os.getenv("DB_NAME"),
+    query={"charset": "utf8"}
+)
 
 engine = create_engine(
     DATABASE_URL,
